@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "session_id": "test-session-001",
+  "last_updated": "2026-06-04T10:00:00Z",
+  "points": [
+    {
+      "id": "C1",
+      "statement": "共识协议应该作为独立插件存在，不依赖Superpowers",
+      "status": "confirmed",
+      "confirmation": {
+        "reasoning": "独立插件架构确保了共识能力可以在任何对话中使用，不需要Superpowers作为前置依赖。桥接层提供可选集成，但不强制绑定。这遵循了关注点分离原则。",
+        "reservations": "如果Superpowers更新了工作流门控的命名或结构，桥接层需要同步更新。独立模式下的功能完整性需要持续验证。",
+        "dependencies": [],
+        "confidence": "high"
+      },
+      "relations": [
+        {"type": "refines", "target": "C0"}
+      ],
+      "history": [
+        {"at": "2026-06-04T09:00:00Z", "from": "proposed", "to": "discussing"},
+        {"at": "2026-06-04T09:30:00Z", "from": "discussing", "to": "confirmed"}
+      ],
+      "source_round": 1,
+      "last_activity_round": 3
+    },
+    {
+      "id": "C2",
+      "statement": "结构化确认格式的reservations字段是防迎合的核心机制",
+      "status": "confirmed",
+      "confirmation": {
+        "reasoning": "真正的共识包含异议。通过强制要求填写reservations（已知风险、边界条件），可以区分空洞的同意和有实质内容的确认。空洞的同意无法通过格式验证，因为无法伪造具体的、可验证的担忧。",
+        "reservations": "reservations字段可能被敷衍填写（如'无'）。需要额外检查reservations字段的实质性内容长度。对某些简单问题，reservations可能确实很少，需要根据问题复杂度动态调整阈值。",
+        "dependencies": ["C1"],
+        "confidence": "high"
+      },
+      "relations": [
+        {"type": "depends_on", "target": "C1"}
+      ],
+      "history": [
+        {"at": "2026-06-04T09:15:00Z", "from": "proposed", "to": "discussing"},
+        {"at": "2026-06-04T09:45:00Z", "from": "discussing", "to": "confirmed"}
+      ],
+      "source_round": 2,
+      "last_activity_round": 4
+    },
+    {
+      "id": "C3",
+      "statement": "数据库选型使用PostgreSQL",
+      "status": "proposed",
+      "source_round": 5,
+      "last_activity_round": 5
+    }
+  ]
+}

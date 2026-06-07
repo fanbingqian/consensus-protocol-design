@@ -1,0 +1,6 @@
+name: consensus-protocol
+version: 1.0.0
+description: Consensus Protocol Plugin — adds consensus primitives to agent-human conversations
+author: Consensus Protocol Team
+hermes:
+  min_version: "1.0.0"

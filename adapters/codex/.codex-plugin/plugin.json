@@ -1,0 +1,37 @@
+{
+  "name": "consensus-protocol",
+  "version": "1.0.0",
+  "description": "Consensus Protocol — adds consensus primitives to agent-human conversations. Tracks agreements, detects sycophancy, maintains dependency graphs.",
+  "author": "Consensus Protocol Team",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hook": "hooks/session-start.md",
+        "description": "Inject consensus awareness at session start"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "consensus-track",
+      "path": "skills/consensus-track.md",
+      "description": "Passive consensus tracking — scan rounds, detect signals, maintain the consensus ledger"
+    },
+    {
+      "name": "consensus-check",
+      "path": "skills/consensus-check.md",
+      "description": "Display current consensus state with summary, recommendations, and action options"
+    },
+    {
+      "name": "consensus-audit",
+      "path": "skills/consensus-audit.md",
+      "description": "5-step adversarial audit — detect sycophancy, logical gaps, and inconsistencies"
+    },
+    {
+      "name": "consensus-bridge",
+      "path": "skills/consensus-bridge.md",
+      "description": "Bridge consensus checks into workflow gates (brainstorming, planning, verification)"
+    }
+  ]
+}

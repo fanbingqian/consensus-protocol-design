@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://consensus-plugin/consensus-ledger.schema.json",
+  "title": "Consensus Ledger",
+  "description": "Schema for the consensus ledger file (.consensus/ledger.json)",
+  "type": "object",
+  "required": ["version", "session_id", "last_updated", "points"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Schema version"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of last modification"
+    },
+    "points": {
+      "type": "array",
+      "description": "All consensus points in this session",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "status", "source_round", "last_activity_round"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C\\d+$",
+            "description": "Consensus point ID, e.g. C1, C2"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The specific claim being tracked"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "discussing",
+              "confirmed",
+              "disputed",
+              "deferred",
+              "unclear",
+              "stale",
+              "unstable",
+              "superseded",
+              "abandoned"
+            ],
+            "description": "Current consensus state"
+          },
+          "confirmation": {
+            "type": "object",
+            "description": "Structured confirmation — required when status is 'confirmed'",
+            "required": ["reasoning", "reservations", "dependencies", "confidence"],
+            "properties": {
+              "reasoning": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Complete reasoning chain for why this claim holds"
+              },
+              "reservations": {
+                "type": "string",
+                "description": "Known risks, edge cases, uncertainties. Anti-sycophancy: if empty while confidence is high, flagged as suspicious"
+              },
+              "dependencies": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^C\\d+$" },
+                "description": "IDs of consensus points this point depends on"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["high", "medium", "low", "uncertain"],
+                "description": "Honest confidence assessment"
+              }
+            }
+          },
+          "relations": {
+            "type": "array",
+            "description": "Relationships to other consensus points",
+            "items": {
+              "type": "object",
+              "required": ["type", "target"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["depends_on", "refines", "conflicts_with", "supersedes"],
+                  "description": "Relationship type"
+                },
+                "target": {
+                  "type": "string",
+                  "pattern": "^C\\d+$",
+                  "description": "Target consensus point ID"
+                }
+              }
+            }
+          },
+          "history": {
+            "type": "array",
+            "description": "State transition log",
+            "items": {
+              "type": "object",
+              "required": ["at", "from", "to"],
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "When the transition occurred"
+                },
+                "from": {
+                  "type": "string",
+                  "description": "Previous state"
+                },
+                "to": {
+                  "type": "string",
+                  "description": "New state"
+                }
+              }
+            }
+          },
+          "source_round": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Conversation round when this point was first proposed"
+          },
+          "last_activity_round": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Last conversation round when this point was discussed"
+          }
+        }
+      }
+    }
+  }
+}

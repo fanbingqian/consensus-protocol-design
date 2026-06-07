@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://consensus-protocol/consensus-ledger.schema.json",
+  "title": "Consensus Ledger",
+  "description": "Platform-agnostic schema for the consensus ledger file (.consensus/ledger.json)",
+  "type": "object",
+  "required": ["version", "session_id", "last_updated", "points"],
+  "properties": {
+    "version": { "type": "string", "const": "1.0" },
+    "session_id": { "type": "string" },
+    "last_updated": { "type": "string", "format": "date-time" },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "status", "source_round", "last_activity_round"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^C\\d+$" },
+          "statement": { "type": "string", "minLength": 1 },
+          "status": {
+            "type": "string",
+            "enum": ["proposed","discussing","confirmed","disputed","deferred","unclear","stale","unstable","superseded","abandoned"]
+          },
+          "confirmation": {
+            "type": "object",
+            "required": ["reasoning", "reservations", "dependencies", "confidence"],
+            "properties": {
+              "reasoning": { "type": "string", "minLength": 1 },
+              "reservations": { "type": "string" },
+              "dependencies": { "type": "array", "items": { "type": "string", "pattern": "^C\\d+$" } },
+              "confidence": { "type": "string", "enum": ["high", "medium", "low", "uncertain"] }
+            }
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "target"],
+              "properties": {
+                "type": { "type": "string", "enum": ["depends_on", "refines", "conflicts_with", "supersedes"] },
+                "target": { "type": "string", "pattern": "^C\\d+$" }
+              }
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["at", "from", "to"],
+              "properties": {
+                "at": { "type": "string", "format": "date-time" },
+                "from": { "type": "string" },
+                "to": { "type": "string" }
+              }
+            }
+          },
+          "source_round": { "type": "integer", "minimum": 1 },
+          "last_activity_round": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

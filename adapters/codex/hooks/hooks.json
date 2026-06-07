@@ -1,0 +1,12 @@
+{
+  "description": "Consensus Protocol Plugin — SessionStart hook for Layer 1 passive consensus awareness",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hook": "session-start.md",
+        "description": "Inject consensus awareness instructions at the start of every session"
+      }
+    ]
+  }
+}
